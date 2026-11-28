@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -9,8 +9,6 @@ import e from "@/assets/e.png";
 import whatsapp from "@/assets/whatsapp.png";
 import logo from "@/assets/logo.jpeg";
 import { T } from "@/lib/i18n-global";
-
-import { translateClient } from "@/lib/client-translate";
 
 // Base EN labels
 const ORIGIN_LABELS = {
@@ -23,36 +21,9 @@ const ORIGIN_LABELS = {
   bookNow: "Book Now",
 };
 
-// language list for dropdown
-const SUPPORTED = [
-  { code: "en", label: "English", dir: "ltr" },
-  { code: "fr", label: "Français", dir: "ltr" },
-  { code: "ar", label: "العربية", dir: "rtl" },
-  { code: "ur", label: "اردو", dir: "rtl" },
-];
-
-const JOINER = " | ";
-
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
-  // no TS generic here
-  const [lang, setLang] = useState(() =>
-    typeof window === "undefined" ? "en" : localStorage.getItem("lang") || "en"
-  );
-  const [labels, setLabels] = useState(ORIGIN_LABELS);
-  const [loadingLang, setLoadingLang] = useState(false);
-
-  const dir = useMemo(() => {
-    const f = SUPPORTED.find((l) => l.code === lang);
-    return f?.dir || "ltr";
-  }, [lang]);
-
-  // keep in sync with global changes
-  useEffect(() => {
-    const onLangChange = () => setLang(localStorage.getItem("lang") || "en");
-    window.addEventListener("langchange", onLangChange);
-    return () => window.removeEventListener("langchange", onLangChange);
-  }, []);
+  const labels = ORIGIN_LABELS;
 
   // lock body scroll when mobile menu open
   useEffect(() => {
@@ -61,55 +32,6 @@ export default function Navbar() {
       document.body.style.overflow = "";
     };
   }, [menuOpen]);
-
-  // translate labels on lang change
-  useEffect(() => {
-    let cancelled = false;
-    async function run() {
-      if (lang === "en") {
-        setLabels(ORIGIN_LABELS);
-        return;
-      }
-      setLoadingLang(true);
-      try {
-        const original = Object.values(ORIGIN_LABELS).join(JOINER);
-        const batch = await translateClient(original, [lang], "en");
-        if (cancelled) return;
-
-        const translatedJoined = (batch && batch[lang]) || original;
-        const parts = translatedJoined.split(JOINER);
-
-        const keys = Object.keys(ORIGIN_LABELS);
-        if (parts.length !== keys.length) {
-          const out = {};
-          for (const k of keys) {
-            const one = await translateClient(ORIGIN_LABELS[k], [lang], "en");
-            if (cancelled) return;
-            out[k] = (one && one[lang]) || ORIGIN_LABELS[k];
-          }
-          setLabels(out);
-        } else {
-          const out = {};
-          keys.forEach((k, i) => (out[k] = parts[i]));
-          setLabels(out);
-        }
-      } finally {
-        if (!cancelled) setLoadingLang(false);
-      }
-    }
-    run();
-    return () => {
-      cancelled = true;
-    };
-  }, [lang]);
-
-  // make language global (persist + broadcast)
-  function handleLangChange(e) {
-    const next = e.target.value;
-    setLang(next);
-    localStorage.setItem("lang", next);
-    window.dispatchEvent(new Event("langchange"));
-  }
 
   const WHATSAPP_NUMBER_INTL = "23057526968";
   const WHATSAPP_LINK = `https://wa.me/${WHATSAPP_NUMBER_INTL}?text=Hi!%20I%27d%20like%20to%20book%20a%20tour.`;
@@ -124,7 +46,7 @@ export default function Navbar() {
   return (
     <>
       {/* Top strip (hidden on mobile) */}
-      <div className="backdrop-blur-md bg-white/5 text-white hidden sm:block" dir={dir}>
+      <div className="backdrop-blur-md bg-white/5 text-white hidden sm:block">
         <div className="max-w-[1300px] mx-auto px-4 py-2 flex flex-wrap items-start gap-2 sm:gap-3 justify-start sm:justify-between text-[15px]">
           <div className="flex items-center flex-wrap gap-2 sm:gap-6 opacity-95">
             {/* Email */}
@@ -164,7 +86,7 @@ export default function Navbar() {
             </div>
           </div>
 
-          {/* Right: WhatsApp + Language dropdown (DESKTOP) */}
+          {/* Right: WhatsApp (DESKTOP) */}
           <div className="hidden md:flex items-center gap-3">
             <a
               className="inline-flex items-center gap-2 text-white/95 hover:text-white"
@@ -182,25 +104,12 @@ export default function Navbar() {
               {labels.whatsappUs}
             </a>
 
-            {/* Language dropdown */}
-            <select
-              aria-label="Language"
-              value={lang}
-              onChange={handleLangChange}
-              className="px-2 py-1 rounded-md bg-white text-[#083438] border border-white/80 outline-none"
-            >
-              {SUPPORTED.map((l) => (
-                <option key={l.code} value={l.code}>
-                  {l.label}
-                </option>
-              ))}
-            </select>
           </div>
         </div>
       </div>
 
       {/* Glassy rounded navbar centered over hero */}
-      <div className="relative z-[60]" dir={dir}>
+      <div className="relative z-[60]">
         <div
           className="
               absolute left-1/2 -translate-x-1/2 top-5
@@ -256,7 +165,7 @@ export default function Navbar() {
                 hover:brightness-110 transition
               "
             >
-              {loadingLang ? "…" : labels.bookNow} <span className="ml-1">›</span>
+              {labels.bookNow} <span className="ml-1">›</span>
             </Link>
           </div>
 
@@ -276,7 +185,7 @@ export default function Navbar() {
 
       {/* Full-screen mobile menu */}
       {menuOpen && (
-        <div className="fixed inset-0 z-[999]" dir={dir}>
+        <div className="fixed inset-0 z-[999]">
           <div className="absolute inset-0 bg-black/60 backdrop-blur-md" />
           <div className="relative z-[1000] flex h-full w-full flex-col items-center justify-center text-white px-6">
             <button
@@ -298,20 +207,6 @@ export default function Navbar() {
               className="w-[92px] h-[82px] rounded-full object-cover border-2 border-white/80 bg-white mb-6"
             />
             </Link>
-
-            {/* Language dropdown (MOBILE) */}
-            <select
-              aria-label="Language"
-              value={lang}
-              onChange={handleLangChange}
-              className="mb-6 px-3 py-2 rounded-lg bg-white text-[#083438] border border-white/80 outline-none"
-            >
-              {SUPPORTED.map((l) => (
-                <option key={l.code} value={l.code}>
-                  {l.label}
-                </option>
-              ))}
-            </select>
 
             <nav className="flex flex-col items-center gap-5 text-lg font-medium">
               <Link href="/" onClick={() => setMenuOpen(false)} className="hover:underline">

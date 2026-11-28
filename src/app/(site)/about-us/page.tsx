@@ -9,6 +9,10 @@ import Footer from "@/components/Footer"
 import Navbar from "@/components/Navbar";
 import org from "@/assets/org.jpeg";
 import { T } from "@/lib/i18n-global";
+import { MotionConfig } from "framer-motion";
+import LocalBuddy from "@/components/site/LocalBuddy";
+import Reviews from "@/components/site/Reviews";
+import { siteFontClass } from "@/components/site/ui";
 export default function HomePage() {
 
 
@@ -67,6 +71,13 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* Section 1: More than just a ride (with Adil's video). Section 2: reviews. */}
+      <MotionConfig reducedMotion="user">
+        <div className={`${siteFontClass} overflow-x-clip`}>
+          <LocalBuddy media="video" />
+          <Reviews />
+        </div>
+      </MotionConfig>
 
       {/* About — exact layout: left small image, right text */}
       <section id="about" data-animate="fade" className="bg-[#0b2930] text-white py-10 overflow-x-hidden">

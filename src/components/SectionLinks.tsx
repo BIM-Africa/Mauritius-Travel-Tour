@@ -4,7 +4,7 @@ import { useEffect } from "react";
 import { usePathname, useRouter } from "next/navigation";
 
 // Homepage sections reachable from the navbar and footer.
-const SECTIONS = new Set(["tours", "transfer"]);
+const SECTIONS = new Set(["tours", "transfer", "how-booking", "gallery"]);
 
 function sectionFromHref(href: string | null): string | null {
   const match = href?.match(/^\/?#([\w-]+)$/);
