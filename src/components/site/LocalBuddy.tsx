@@ -10,10 +10,10 @@ import {
   Heart,
   Map as MapIcon,
   Mountain,
-  Play,
 } from "lucide-react";
 
-import adilBuddy from "@/assets/home/adil-buddy.jpg";
+import adilPhoto from "@/assets/home/adil-local.jpg";
+import AdilVideo from "@/components/site/AdilVideo";
 
 import {
   Underline,
@@ -32,12 +32,6 @@ import { T } from "@/lib/i18n-global";
 /* ------------------------------------------------------------------ */
 /* 4. More than just a ride                                            */
 /* ------------------------------------------------------------------ */
-
-/**
- * Path or URL of Adil's video for the About Us page, e.g. "/videos/adil.mp4" (put the file in /public/videos).
- * While it is empty, the About Us page shows a video placeholder.
- */
-export const ABOUT_VIDEO_SRC = "";
 
 export default function LocalBuddy({ media = "image" }: { media?: "image" | "video" }) {
   const cards = [
@@ -86,38 +80,18 @@ export default function LocalBuddy({ media = "image" }: { media?: "image" | "vid
           <Reveal variants={fadeRight} className="relative mx-auto w-full max-w-[640px]">
             {media === "video" ? (
               <div className="overflow-hidden rounded-[26px] bg-[#06262c] p-1.5 ring-2 ring-[#139a8c]/30 shadow-[0_24px_50px_rgba(11,41,48,.2)]">
-                {ABOUT_VIDEO_SRC ? (
-                  <video
-                    className="aspect-video w-full rounded-[20px] bg-black object-cover"
-                    src={ABOUT_VIDEO_SRC}
-                    poster={adilBuddy.src}
-                    controls
-                    playsInline
-                    preload="metadata"
-                  />
-                ) : (
-                  <div className="relative grid aspect-video w-full place-items-center overflow-hidden rounded-[20px]">
-                    <Image src={adilBuddy} alt="" fill className="object-cover opacity-40 blur-[2px]" sizes="640px" />
-                    <div className="relative flex flex-col items-center gap-3 text-center text-white">
-                      <span className="grid h-20 w-20 place-items-center rounded-full bg-white/20 ring-2 ring-white/70 backdrop-blur">
-                        <Play className="ml-1 w-9 h-9" fill="currentColor" />
-                      </span>
-                      <p className="text-[18px] font-bold">
-                        <T>Meet Adil</T>
-                      </p>
-                      <p className="text-[13px] text-white/85">
-                        <T>Video coming soon</T>
-                      </p>
-                    </div>
-                  </div>
-                )}
+                <AdilVideo className="rounded-[20px]" sizes="(min-width:1024px) 640px, 92vw" />
               </div>
             ) : (
-              <motion.div whileHover={{ rotate: -1.2, scale: 1.02 }} transition={{ type: "spring", stiffness: 200, damping: 18 }}>
+              <motion.div
+                className="overflow-hidden rounded-[26px] bg-white p-1.5 ring-1 ring-[#0b5a55]/10 shadow-[0_24px_50px_rgba(11,41,48,.18)]"
+                whileHover={{ rotate: -1, scale: 1.02 }}
+                transition={{ type: "spring", stiffness: 200, damping: 18 }}
+              >
                 <Image
-                  src={adilBuddy}
-                  alt="Adil pointing at Le Morne Brabant – Explore Mauritius like a local"
-                  className="h-auto w-full drop-shadow-[0_20px_30px_rgba(11,41,48,.12)]"
+                  src={adilPhoto}
+                  alt="Adil at a viewpoint – Explore Mauritius like a local"
+                  className="h-auto w-full rounded-[20px]"
                   sizes="(min-width:1024px) 640px, 90vw"
                   placeholder="blur"
                 />

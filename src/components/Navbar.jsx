@@ -3,6 +3,8 @@
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { createPortal } from "react-dom";
+import { usePathname } from "next/navigation";
 
 import call from "@/assets/call.png";
 import e from "@/assets/e.png";
@@ -16,6 +18,7 @@ const ORIGIN_LABELS = {
   about: "About",
   tours: "Tours",
   transfers: "Airport Transfers",
+  gallery: "Gallery",
   contact: "Contact",
   whatsappUs: "Whatsapp Us",
   bookNow: "Book Now",
@@ -23,7 +26,20 @@ const ORIGIN_LABELS = {
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [mounted, setMounted] = useState(false);
+  const pathname = usePathname();
   const labels = ORIGIN_LABELS;
+
+  useEffect(() => setMounted(true), []);
+
+  // close the mobile menu after navigating and with the Escape key
+  useEffect(() => setMenuOpen(false), [pathname]);
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (e) => e.key === "Escape" && setMenuOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [menuOpen]);
 
   // lock body scroll when mobile menu open
   useEffect(() => {
@@ -147,6 +163,9 @@ export default function Navbar() {
               <Link className="md:px-2 py-1 rounded-md text-white/95 hover:bg-white/20" href="/#transfer">
                 <T>{labels.transfers}</T>
               </Link>
+              <Link className="md:px-2 py-1 rounded-md text-white/95 hover:bg-white/20" href="/gallery">
+                <T>{labels.gallery}</T>
+              </Link>
               <Link className="md:px-2 py-1 rounded-md text-white/95 hover:bg-white/20" href="/contact-us">
                 <T>{labels.contact}</T>
               </Link>
@@ -171,8 +190,10 @@ export default function Navbar() {
 
           {/* Mobile hamburger */}
           <button
+            type="button"
             onClick={() => setMenuOpen(true)}
-            className="md:hidden ml-auto inline-flex items-center justify-center rounded-full px-3 py-2"
+            aria-expanded={menuOpen}
+            className="md:hidden ml-auto inline-flex h-11 w-11 items-center justify-center rounded-full touch-manipulation active:bg-white/20"
             aria-label="Open menu"
           >
             <span className="sr-only">Open menu</span>
@@ -184,8 +205,9 @@ export default function Navbar() {
       </div>
 
       {/* Full-screen mobile menu */}
-      {menuOpen && (
-        <div className="fixed inset-0 z-[999]">
+      {/* Rendered into <body> so no parent style (transform/filter/overflow) can hide it, e.g. on iPhone Safari. */}
+      {mounted && menuOpen && createPortal(
+        <div className="fixed inset-0 z-[10000]" role="dialog" aria-modal="true" aria-label="Menu">
           <div className="absolute inset-0 bg-black/60 backdrop-blur-md" />
           <div className="relative z-[1000] flex h-full w-full flex-col items-center justify-center text-white px-6">
             <button
@@ -221,6 +243,9 @@ export default function Navbar() {
               <Link href="/#transfer" onClick={() => setMenuOpen(false)} className="hover:underline">
                 {labels.transfers}
               </Link>
+              <Link href="/gallery" onClick={() => setMenuOpen(false)} className="hover:underline">
+                {labels.gallery}
+              </Link>
               <Link href="/contact-us" onClick={() => setMenuOpen(false)} className="hover:underline">
                 {labels.contact}
               </Link>
@@ -239,7 +264,8 @@ export default function Navbar() {
               </Link>
             </nav>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
 
       {/* Floating WhatsApp Button */}

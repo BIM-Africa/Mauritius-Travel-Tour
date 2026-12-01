@@ -52,7 +52,7 @@ function PlatformBadge({ source }: { source: ReviewSource }) {
     >
       {p.icon}
       <div>
-        <div className="flex items-center gap-2 text-[20px] font-bold text-[#0b2930]">
+        <div className="flex items-center gap-2 text-[17px] font-bold text-[#0b2930] sm:text-[20px]">
           {rating != null ? <>{rating}/5</> : <T>{`${p.label} ${p.noun === "reviews" ? "Reviews" : "Recommendations"}`}</T>}
           {rating != null && <RatingStars rating={rating} className="w-5 h-5" />}
         </div>
@@ -195,7 +195,7 @@ export default function Reviews() {
           <T>Trusted by visitors from around the world for reliable, friendly and personalised taxi tours in Mauritius.</T>
         </p>
 
-        <div className="mt-6 flex flex-wrap items-center justify-center gap-4 sm:gap-8">
+        <div className="mx-auto mt-6 flex max-w-[340px] flex-col items-stretch gap-2 sm:max-w-none sm:flex-row sm:flex-wrap sm:items-center sm:justify-center sm:gap-8">
           <PlatformBadge source="google" />
           <span className="hidden h-12 w-px bg-[#0b2930]/20 sm:block" />
           <PlatformBadge source="facebook" />

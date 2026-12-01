@@ -15,7 +15,6 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { Instagram, Facebook, Music2 } from "lucide-react";
 import Navbar from "@/components/Navbar";
-import Join from "@/components/Join";
 import Footer from "@/components/Footer";
 import { T } from "@/lib/i18n-global";
 export default function HomePage() {
@@ -293,8 +292,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Join / WhatsApp CTA block */}
-    <Join/>
 
       <Footer/>
       {/* responsive + animation tweaks (same as first file) */}

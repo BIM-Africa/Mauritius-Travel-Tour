@@ -6,7 +6,6 @@ import Image from "next/image";
 import hero3 from "@/assets/hero3.png";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import Join from "@/components/Join";
 
 export default function HomePage() {
   
@@ -172,7 +171,6 @@ export default function HomePage() {
 
 
 </div>
-<Join/>
 <Footer/>
 
       {/* responsive + animation tweaks */}

@@ -13,6 +13,17 @@ import { T } from "@/lib/i18n-global";
 
 const WHATSAPP_URL = "https://wa.me/23057526968?text=Hi%20Adil!%20I%27d%20like%20to%20book%20a%20ride%20in%20Mauritius.";
 
+// TODO: put the TikTok profile link here.
+const TIKTOK_URL = "#";
+
+function TikTokIcon({ size = 20 }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5 2.59 2.59 0 0 1-2.59-2.59 2.59 2.59 0 0 1 3.36-2.47V9.7a5.73 5.73 0 0 0-.77-.05 5.68 5.68 0 0 0-5.68 5.68A5.68 5.68 0 0 0 9.86 21a5.68 5.68 0 0 0 5.68-5.68V9.01a7.33 7.33 0 0 0 4.29 1.38V7.32a4.28 4.28 0 0 1-3.23-1.5z" />
+    </svg>
+  );
+}
+
 export default function Footer() {
 
 
@@ -58,6 +69,9 @@ export default function Footer() {
                 </a>
                 <a href="https://www.facebook.com/share/17JwrehYP6/" target="_blank" rel="noopener noreferrer" className="hover:text-[#3ec6c3] transition-colors" aria-label="Facebook">
                   <Facebook size={20} />
+                </a>
+                <a href={TIKTOK_URL} {...(TIKTOK_URL !== "#" && { target: "_blank", rel: "noopener noreferrer" })} className="hover:text-[#3ec6c3] transition-colors" aria-label="TikTok">
+                  <TikTokIcon size={20} />
                 </a>
 
               </div>
@@ -157,6 +171,9 @@ export default function Footer() {
                 </a>
                 <a href="https://www.facebook.com/share/17JwrehYP6/" target="_blank" rel="noopener noreferrer" className="hover:text-[#3ec6c3] transition-colors" aria-label="Facebook">
                   <Facebook size={20} />
+                </a>
+                <a href={TIKTOK_URL} {...(TIKTOK_URL !== "#" && { target: "_blank", rel: "noopener noreferrer" })} className="hover:text-[#3ec6c3] transition-colors" aria-label="TikTok">
+                  <TikTokIcon size={20} />
                 </a>
 
               </div>

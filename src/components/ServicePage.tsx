@@ -21,7 +21,6 @@ import {
 } from "lucide-react";
 
 import heroBg from "@/assets/bg.jpg";
-import adilHero from "@/assets/home/adil-hero.jpg";
 import airportImg from "@/assets/home/airport.jpg";
 import resortImg from "@/assets/first.jpeg";
 import boatImg from "@/assets/second.jpg";
@@ -49,6 +48,7 @@ import Footer from "@/components/Footer";
 import Reviews from "@/components/site/Reviews";
 import LocalBuddy from "@/components/site/LocalBuddy";
 import Gallery from "@/components/site/Gallery";
+import AdilVideo from "@/components/site/AdilVideo";
 import { T } from "@/lib/i18n-global";
 
 /* ------------------------------------------------------------------ */
@@ -137,25 +137,7 @@ function Hero() {
           transition={{ duration: 1, delay: 0.35, ease: EASE }}
         >
           <div className="float-slow overflow-hidden rounded-[22px] bg-white/10 p-1.5 ring-2 ring-white/80 shadow-[0_24px_60px_rgba(0,0,0,.45)] backdrop-blur">
-            <div className="group relative aspect-[588/400] overflow-hidden rounded-[18px]">
-              <Image
-                src={adilHero}
-                alt="Adil, your local taxi driver in Mauritius"
-                fill
-                className="object-cover transition duration-700 group-hover:scale-105"
-                sizes="(min-width:1024px) 520px, 90vw"
-              />
-              {/* pulse around the play button in the photo */}
-              <span className="pointer-events-none absolute top-[61%] left-[49.3%] h-[26%] aspect-square -translate-x-1/2 -translate-y-1/2 rounded-full ring-4 ring-white/70 animate-ping [animation-duration:2.2s]" />
-              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#06262c]/95 via-[#06262c]/70 to-transparent px-5 pt-12 pb-4">
-                <p className="text-[18px] font-bold">
-                  <T>Meet Adil</T>
-                </p>
-                <p className="text-[13px] text-white/85">
-                  <T>Your local taxi driver in Mauritius</T>
-                </p>
-              </div>
-            </div>
+            <AdilVideo />
           </div>
         </motion.div>
       </div>
