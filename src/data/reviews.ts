@@ -31,12 +31,12 @@ export const REVIEW_SUMMARY: Record<ReviewSource, ReviewSummary> = {
   google: {
     // TODO: replace with the business's Google Maps / Google reviews link.
     url: "https://maps.app.goo.gl/623WeQxtYpyeA6ux6",
-    rating: "5/5",
+    rating: null,
     count: null,
   },
   facebook: {
     url: "https://www.facebook.com/MauritiusTravelTour/reviews",
-    rating: "100% recommended",
+    rating: null,
     count: null,
   },
 };
