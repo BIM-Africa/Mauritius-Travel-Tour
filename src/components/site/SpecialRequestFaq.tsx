@@ -30,32 +30,58 @@ import { T } from "@/lib/i18n-global";
 /* ------------------------------------------------------------------ */
 
 // Answers as already published on the Contact Us page.
+
 const FAQS = [
   {
-    q: "How do I book a tour?",
-    a: "Send us a WhatsApp message or call us with your preferred date, pickup point, and number of guests. We’ll confirm availability and share payment options.",
+    q: "Why choose Adil for a private taxi tour in Mauritius instead of using Uber?",
+    a: "Uber and taxi apps can be convenient for individual journeys, but Mauritius Travel & Tour offers a more personal experience with Adil as your direct point of contact. You can arrange private island tours, airport transfers and hotel pickups, discuss your preferred destinations, and customise your itinerary before travelling. It is an ideal choice for visitors who want a dedicated local driver, flexible sightseeing and personalised transport around Mauritius.",
   },
   {
-    q: "What’s included in the tour price?",
-    a: "Private vehicle with experienced driver, hotel pickup/drop-off, fuel, and parking. Attraction tickets and meals are usually not included unless specified.",
+    q: "What is included in a private taxi tour in Mauritius?",
+    a: "A private taxi tour includes transportation in a private vehicle with a driver and pickup and drop-off arrangements according to your itinerary. Fuel and parking are included where specified in the package. Attraction entrance fees, activities and meals are generally not included unless agreed in advance. Before booking, Adil will confirm what is covered in your selected tour package.",
   },
   {
-    q: "Can tours be customized?",
-    a: "Yes. We happily tailor itineraries to your schedule and interests—family-friendly, photography stops, restaurant choices, and more.",
+    q: "Can I customise my Mauritius private tour itinerary?",
+    a: "Yes. Mauritius Travel & Tour offers flexible private excursions that can be adapted to your interests, schedule and preferred destinations. You can discuss the attractions you want to visit, add scenic viewpoints, beaches or photography stops, and plan a route that suits your day. Custom itineraries are subject to travel time, distance and availability.",
   },
   {
-    q: "What if the weather is bad?",
-    a: "We monitor forecasts. If weather is unsafe, we’ll reschedule at no cost or suggest safe alternatives for the day.",
+    q: "What happens if it rains on the day of my Mauritius tour?",
+    a: "Mauritius has a tropical climate, so weather conditions can vary between regions. If rain affects your planned activities, contact Adil to discuss possible itinerary adjustments or alternative destinations. Any changes or rescheduling will depend on weather conditions, availability and the arrangements agreed for your booking.",
   },
   {
-    q: "How many people can join a tour?",
-    a: "Our standard vehicle fits up to 4 passengers comfortably. Bigger groups can be arranged—just let us know the headcount.",
+    q: "How many passengers can join a private taxi tour in Mauritius?",
+    a: "The standard vehicle accommodates up to 4 passengers. Larger vehicles can also be arranged for families and groups, including 15-seater and 30-seater options on request. When contacting Adil, provide your group size and luggage requirements so the appropriate vehicle can be confirmed.",
   },
   {
-    q: "Do you provide airport transfers?",
-    a: "Yes, 24/7 airport pickups and drop-offs with flight tracking. Ask for our fixed rates by zone.",
+    q: "Does Mauritius Travel & Tour provide airport transfers from SSR International Airport?",
+    a: "Yes. Mauritius Travel & Tour provides private airport transfers from Sir Seewoosagur Ramgoolam International Airport (SSR) to hotels, resorts and other destinations across Mauritius. To arrange your pickup, share your arrival date, flight details, destination, number of passengers and luggage requirements. Adil will confirm availability and the transfer price before your journey.",
+  },
+  {
+    q: "How much does a private taxi tour cost in Mauritius?",
+    a: "The cost of a private taxi tour depends on the selected itinerary, journey duration, vehicle and number of passengers. Tour package prices are generally charged per vehicle rather than per person. Contact Adil with your preferred travel date, pickup location and destinations to receive a quotation for your Mauritius excursion.",
+  },
+  {
+    q: "Can I book a full-day private island tour in Mauritius?",
+    a: "Yes. You can book a full-day private excursion to explore the attractions and landscapes of Mauritius with a dedicated driver. The listed full-day packages are approximately 8 hours and cover the destinations included in your selected itinerary. You can choose a regional tour or discuss a customised route with Adil.",
+  },
+  {
+    q: "Which regions of Mauritius can I explore with a private driver?",
+    a: "You can arrange private sightseeing excursions across the North, South, East and West of Mauritius. Each region offers different landscapes, beaches, viewpoints and attractions. Mauritius Travel & Tour provides regional tour options to help you explore the island, with the possibility of discussing a customised itinerary based on your interests and available time.",
+  },
+  {
+    q: "What languages does the driver speak?",
+    a: "Mauritius Travel & Tour offers excursions with an English- or French-speaking driver. If you have a preferred language, mention it when making your booking so the arrangements can be confirmed in advance.",
+  },
+  {
+    q: "Can I arrange hotel pickup and drop-off anywhere in Mauritius?",
+    a: "Hotel pickups and drop-offs can be arranged as part of your private tour or transfer, subject to availability and the agreed itinerary. When requesting a quotation, provide your hotel or accommodation name, location, pickup time and planned destination so Adil can confirm the arrangements.",
+  },
+  {
+    q: "How do I book a private taxi tour or airport transfer with Adil?",
+    a: "Booking is simple. Contact Adil directly by WhatsApp or phone on +230 5752 6968. For an airport transfer, share your flight details, arrival date, destination and passenger count. For a private island tour, provide your hotel location, preferred date, number of guests and the places you would like to visit. Adil will confirm availability and provide the relevant quotation.",
   },
 ];
+
 
 export default function SpecialRequestAndFaq() {
   const [open, setOpen] = useState<number | null>(null);
