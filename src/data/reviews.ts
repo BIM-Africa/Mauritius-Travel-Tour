@@ -31,12 +31,12 @@ export const REVIEW_SUMMARY: Record<ReviewSource, ReviewSummary> = {
   google: {
     // TODO: replace with the business's Google Maps / Google reviews link.
     url: "https://maps.app.goo.gl/623WeQxtYpyeA6ux6",
-    rating: 5/5,
+    rating: null,
     count: null,
   },
   facebook: {
     url: "https://www.facebook.com/MauritiusTravelTour/reviews",
-    rating: 100% recommended,
+    rating: null,
     count: null,
   },
 };
@@ -47,19 +47,7 @@ export const REVIEWS: Review[] = [
   {
     name: "Annika Hartwall-Wahlman",
     source: "google",
-    text: "A wonderful day exploring Mauritius with Adil!
-
-We had a fantastic experience with Adil and couldn’t recommend him more!
-
-We first received his contact details during our airport transfer. He offered various excursions but was also happy to tailor a trip entirely to our wishes.
-
-As we were changing hotels from Grand Baie to Bel Ombre, we decided to turn the transfer into a day of exploring the island. We suggested three places we’d love to visit, but Adil went above and beyond, adding several wonderful stops along the way.
-
-What could have been a simple hotel transfer turned into one of the highlights of our holiday! We experienced so much of this beautiful island and still arrived at our new hotel perfectly on schedule.
-
-Adil is friendly, funny, talkative and full of local knowledge, making the whole day even more enjoyable.
-
-A huge thank you to Adil for such a memorable day! We warmly recommend his services to anyone visiting Mauritius!",
+    text: "A wonderful day exploring Mauritius with Adil! We had a fantastic experience with Adil and couldn’t recommend him more! We first received his contact details during our airport transfer. He offered various excursions but was also happy to tailor a trip entirely to our wishes. As we were changing hotels from Grand Baie to Bel Ombre, we decided to turn the transfer into a day of exploring the island. We suggested three places we’d love to visit, but Adil went above and beyond, adding several wonderful stops along the way. What could have been a simple hotel transfer turned into one of the highlights of our holiday! We experienced so much of this beautiful island and still arrived at our new hotel perfectly on schedule. Adil is friendly, funny, talkative and full of local knowledge, making the whole day even more enjoyable. A huge thank you to Adil for such a memorable day! We warmly recommend his services to anyone visiting Mauritius!",
     date: "12 Nov 2026",
     rating: 5,
   },
@@ -73,29 +61,21 @@ A huge thank you to Adil for such a memorable day! We warmly recommend his servi
   {
     name: "Mevin Mev Chad",
     source: "facebook",
-    text: "Mr.Adil, 
-One of the best taxi services in Mauritius island
-always on time
-very friendly
-I recommended him for all your trip 🙏😊",
+    text: "Mr.Adil, One of the best taxi services in Mauritius island always on time very friendly. I recommended him for all your trip 🙏😊",
     date: "11 Nov 2025",
     rating: 5,
   },
   {
     name: "Sandrine Marcille",
     source: "facebook",
-    text: "Quelle journée formidable 😃
-J ai visité le sud de l'île (terre des 7 couleurs, Black river, bois chéri...) avec Adil qui est un très bon conducteur.  Sa disponibilité, sa patience lorsqu il attend sur chaque excursion, son sourire vous permettent de découvrir les paysages sans stress. Le petit plus il parle français et le tarif est très raisonnable. Je n oublierai pas les cerfs, les singes, les tortues et le ramassage des goyaves ni les petits cours sur la végétation mauricienne 😃 un grand merci pour cette journée.  Vous pouvez l appeler les yeux fermés. J étais seule et je me suis sentie en sécurité tout du long 😊",
+    text: "Quelle journée formidable 😃 J ai visité le sud de l'île (terre des 7 couleurs, Black river, bois chéri...) avec Adil qui est un très bon conducteur.  Sa disponibilité, sa patience lorsqu il attend sur chaque excursion, son sourire vous permettent de découvrir les paysages sans stress. Le petit plus il parle français et le tarif est très raisonnable. Je n oublierai pas les cerfs, les singes, les tortues et le ramassage des goyaves ni les petits cours sur la végétation mauricienne 😃 un grand merci pour cette journée.  Vous pouvez l appeler les yeux fermés. J étais seule et je me suis sentie en sécurité tout du long 😊",
   date: "29 Jul 2026",  
   rating: 5,
   },
   {
     name: "Marilou Meirone",
     source: "facebook",
-    text: "Services parfait !🦋
-très bon dialogue et excellente conduite,
-de nombreuses explications sur l’île Maurice.🥥🦜
-je recommande vivement 🥰",
+    text: "Services parfait !🦋 très bon dialogue et excellente conduite, de nombreuses explications sur l’île Maurice.🥥🦜 je recommande vivement 🥰",
     date: "11 Nov 2026",
     rating: 5,
   },
@@ -116,10 +96,7 @@ je recommande vivement 🥰",
   {
     name: "AD Berthier",
     source: "facebook",
-    text: "Adil est un chauffeur fabuleux
-Connaît très bien son pays et très sympathique de surcroît.
-Plus qu’un taxi driver , il a su aussi nous guider et nous expliquer les spécificités de son pays et de la culture mauricienne.
-Je recommande vivement 👍🏻
+    text: "Adil est un chauffeur fabuleux Connaît très bien son pays et très sympathique de surcroît. Plus qu’un taxi driver , il a su aussi nous guider et nous expliquer les spécificités de son pays et de la culture mauricienne. Je recommande vivement 👍🏻
 ",
     date: "11 Nov 2026",
     rating: 5,
