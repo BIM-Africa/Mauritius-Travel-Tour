@@ -69,8 +69,8 @@ export const REVIEWS: Review[] = [
     name: "Sandrine Marcille",
     source: "facebook",
     text: "Quelle journée formidable 😃 J ai visité le sud de l'île (terre des 7 couleurs, Black river, bois chéri...) avec Adil qui est un très bon conducteur.  Sa disponibilité, sa patience lorsqu il attend sur chaque excursion, son sourire vous permettent de découvrir les paysages sans stress. Le petit plus il parle français et le tarif est très raisonnable. Je n oublierai pas les cerfs, les singes, les tortues et le ramassage des goyaves ni les petits cours sur la végétation mauricienne 😃 un grand merci pour cette journée.  Vous pouvez l appeler les yeux fermés. J étais seule et je me suis sentie en sécurité tout du long 😊",
-  date: "29 Jul 2026",  
-  rating: 5,
+    date: "29 Jul 2026",
+    rating: 5,
   },
   {
     name: "Marilou Meirone",
@@ -96,8 +96,7 @@ export const REVIEWS: Review[] = [
   {
     name: "AD Berthier",
     source: "facebook",
-    text: "Adil est un chauffeur fabuleux Connaît très bien son pays et très sympathique de surcroît. Plus qu’un taxi driver , il a su aussi nous guider et nous expliquer les spécificités de son pays et de la culture mauricienne. Je recommande vivement 👍🏻
-",
+    text: "Adil est un chauffeur fabuleux Connaît très bien son pays et très sympathique de surcroît. Plus qu’un taxi driver , il a su aussi nous guider et nous expliquer les spécificités de son pays et de la culture mauricienne. Je recommande vivement 👍🏻",
     date: "11 Nov 2026",
     rating: 5,
   },
