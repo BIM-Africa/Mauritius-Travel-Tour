@@ -34,7 +34,7 @@ export default function HomePage() {
         <Image src={hero3} alt="Mauritius aerial" fill priority className="object-cover absolute z-0" />
         <div className="relative z-10 flex w-[90%] max-w-[1300px] mx-auto items-end justify-center h-full">
           <div className="flex justify-center items-center flex-wrap gap-8 mb-24" >
-          <h1 className="md:text-6xl text-4xl text-white"><T>Refresh Your Soul with</T> <br /> <T>Exclusive North Tours</T> </h1>
+          <h1 className="md:text-6xl text-4xl text-white"><T>Private North Island Tours</T> <br />With <T>Adil, Your Local Driver</T> </h1>
           <a
   href="https://wa.me/23057526968?text=Hi!%20I'd%20like%20to%20know%20more%20about%20your%20tours."
   target="_blank"
@@ -42,7 +42,7 @@ export default function HomePage() {
   rel="noopener noreferrer"
 >
   <button className="bg-slate-600 text-white px-6 py-3 rounded-full hover:bg-slate-700 transition-all duration-300 shadow-md hover:shadow-lg flex items-center gap-2">
-    <span>Book Your Ride Now</span> &#8250;
+    <span>Check Availability on WhatsApp</span> &#8250;
   </button>
 </a>
           </div>
@@ -61,7 +61,7 @@ export default function HomePage() {
       <h1 className="text-4xl md:text-5xl font-medium text-teal-300 mb-2">
         <T>Dreamy Mauritius</T>
       </h1>
-      <p className="text-4xl md:text-5xl  mb-8 text-teal-300"><T>As from Rs 3000 per trip</T></p>
+      <p className="text-4xl md:text-5xl  mb-8 text-teal-300"><T>As from 59 EUR / 65 USD per trip</T></p>
 
       {/* Intro */}
 <p className="text-white mb-12">
