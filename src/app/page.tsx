@@ -10,7 +10,7 @@ const businessSchema = {
   "url": "https://mauritiustraveltour.com/",
   "telephone": "+23057526968",
   "description":
-    "Private taxi tours, airport transfers and personalised transportation services across Mauritius.",
+    "Private island taxi tours, airport transfers and personalised transportation services across Mauritius.",
   "areaServed": {
     "@type": "Country",
     "name": "Mauritius"
