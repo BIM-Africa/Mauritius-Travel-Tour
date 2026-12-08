@@ -34,7 +34,7 @@ export default function HomePage() {
           <div className="flex justify-center items-center flex-wrap gap-8 mb-24" >
           <h1 className="md:text-6xl text-4xl text-white"><T>Refresh Your Soul with</T> <br /> <T>Exclusive North Tours</T> </h1>
           <a
-  href="https://wa.me/23057526968?text=Hi!%20I'd%20like%20to%20know%20more%20about%20your%20tours."
+  href="https://wa.me/23057526968?text=Hi%20Adil!%20I%E2%80%99d%20like%20to%20check%20availability%20for%20Package%209%3A%20Dreamy%20Mauritius."
   target="_blank"
   aria-label="WhatsApp Us"
   rel="noopener noreferrer"
@@ -62,7 +62,7 @@ export default function HomePage() {
       <h1 className="text-4xl md:text-5xl font-medium text-teal-300 mb-2">
         <T>Dreamy Mauritius</T>
       </h1>
-      <p className="text-4xl md:text-5xl  mb-8 text-teal-300"><T>As from EUR 70 to EUR 130 / USD 76 to USD 140</T></p>
+      <p className="text-4xl md:text-5xl  mb-8 text-teal-300"><T>As from EUR 70 to EUR 130 / USD 76 to USD 140 per car</T></p>
 
       {/* Intro */}
       <p className="text-white mb-12">
@@ -122,7 +122,7 @@ export default function HomePage() {
 
   <ul className="space-y-2 text-gray-200 text-lg leading-relaxed">
     <li>• Payment can be made directly to the driver in MUR, USD, or EUR.</li>
-    <li>• Pricing is per vehicle, not per person.</li>
+    <li>• Pricing is per car, not per person. Each car accommodates 1–4 persons.</li>
     <li>• Includes full-day private transportation to all mentioned attractions.</li>
     <li>• A professional English- or French-speaking driver will share insights throughout your journey.</li>
     <li>• Entry ticket fees are not included.</li>
