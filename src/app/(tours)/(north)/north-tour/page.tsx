@@ -1,94 +1,96 @@
-                      <span className="text-[10px] font-medium leading-tight text-[#234448] sm:text-[11px]">
-                        <T>Approx. 8 hours</T>
-                      </span>
-                    </div>
-                    <div className="flex min-h-[65px] flex-col items-center justify-center gap-1 rounded-xl bg-[#eff9f8] px-2 py-2 text-center">
-                      <Image src={group} alt="" width={21} height={21} />
-                      <span className="text-[10px] font-medium leading-tight text-[#234448] sm:text-[11px]">
-                        <T>1–4 persons</T>
-                      </span>
-                    </div>
-                    <div className="flex min-h-[65px] flex-col items-center justify-center gap-1 rounded-xl bg-[#eff9f8] px-2 py-2 text-center">
-                      <Image src={money} alt="" width={21} height={21} />
-                      <span className="text-[10px] font-medium leading-tight text-[#234448] sm:text-[11px]">
-                        <T>Private tour</T>
-                      </span>
-                    </div>
-                  </div>
+// app/page.tsx
+"use client";
 
-                  {/* Existing starting price retained */}
-                  <div className="mt-3 flex items-center justify-between gap-3 rounded-xl bg-[#073f43] px-3 py-3 text-white">
-                    <div className="min-w-0">
-                      <span className="block text-[10px] leading-tight text-white/80">
-                        <T>Pricing from</T>
-                      </span>
-                      <span className="block text-[17px] font-bold leading-tight sm:text-[19px]">
-                        Rs 3,000
-                      </span>
-                    </div>
-                    <Link
-                      href={card.link}
-                      aria-label={`View details and pricing for ${card.shortTitle} in North Mauritius`}
-                      className="inline-flex shrink-0 items-center justify-center rounded-full bg-[#11c6c1] px-4 py-2.5 text-center text-[11px] font-semibold text-[#073436] shadow-sm transition hover:bg-[#7be4df] sm:text-[12px]"
-                    >
-                      <T>Get Details &amp; Pricing</T>
-                      <span className="ml-1" aria-hidden="true">
-                        ›
-                      </span>
-                    </Link>
-                  </div>
+import React, { useEffect } from "react";
+import Image from "next/image";
+import hero from "@/assets/hero2.png";
+import hero1 from "@/assets/hero.png";
+import money from "@/assets/money.png";
+import group from "@/assets/groups.png";
+import timing from "@/assets/timing.png";
+import { useRouter } from "next/navigation";
+import Link from "next/link";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
+import { T } from "@/lib/i18n-global";
 
-                  {/* Destination names remain visible as useful contextual text */}
-                  <p className="mt-3 text-[10px] leading-relaxed text-[#718486]">
-                    {card.places.map((place, placeIndex) => (
-                      <React.Fragment key={place}>
-                        {placeIndex > 0 ? " · " : ""}
-                        <T>{place}</T>
-                      </React.Fragment>
-                    ))}
-                  </p>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Existing site footer: unchanged */}
-      <Footer />
-
-      <style>{`
-        [data-animate="fade"] {
-          opacity: 0;
-          transform: translateY(16px);
-          transition: opacity .6s ease, transform .6s ease;
-        }
-
-        [data-animate="fade"].in-view {
-          opacity: 1;
-          transform: translateY(0);
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-          [data-animate="fade"] {
-            opacity: 1;
-            transform: none;
-            transition: none;
-          }
-
-          #tours article,
-          #tours article img {
-            transition: none !important;
-          }
-        }
-
-        @media (max-width: 768px), (max-height: 700px) {
-          [data-animate="fade"] {
-            opacity: 1 !important;
-            transform: none !important;
-          }
-        }
-      `}</style>
-    </main>
-  );
-}
+const northTourPackages = [
+  {
+    title: "North Tour 1: Pamplemousses Botanical Garden",
+    shortTitle: "Pamplemousses Botanical Garden",
+    desc: "Discover the Pamplemousses Botanical Garden in Mauritius, founded in the 18th century and spread across 60 acres of lush greenery. Explore rare palms, exotic plants and the iconic giant water lilies.",
+    img: hero1.src,
+    link: "/pricing-details",
+    places: [
+      "Pamplemousses Garden of Mauritius",
+      "Aventure Du Sucre",
+      "Chateau De Labourdonnais",
+    ],
+  },
+  {
+    title: "North Tour 2: Grand Baie and Local Markets",
+    shortTitle: "Grand Baie Bazaar",
+    desc: "Experience the lively atmosphere of Grand Baie Bazaar in Mauritius. Browse stalls offering handmade crafts, local textiles, fragrant spices and unique souvenirs in a colourful island marketplace.",
+    img: hero1.src,
+    link: "/north-tour-package-2",
+    places: ["Caudan Waterfront", "Bazar Port Louis", "Fort Adelaide At Citadelle"],
+  },
+  {
+    title: "North Tour 3: Fort Adelaide and Citadel",
+    shortTitle: "Fort Adelaide (The Citadel)",
+    desc: "Visit Fort Adelaide, also known as the Citadel, a historic hilltop fortress overlooking Port Louis. Discover its stone ramparts, colonial architecture and panoramic views across the capital.",
+    img: hero1.src,
+    link: "/north-tour-package-3",
+    places: ["Fort Adelaide At Citadelle"],
+  },
+  {
+    title: "North Tour 4: Caudan Waterfront",
+    shortTitle: "Caudan Waterfront",
+    desc: "Explore Caudan Waterfront in Port Louis, a lively seaside destination combining shopping, culture and leisure. Discover boutiques, local craft markets, waterfront cafés and views of the harbour.",
+    img: hero1.src,
+    link: "/north-tour-package-4",
+    places: ["Caudan Waterfront"],
+  },
+  {
+    title: "North Tour 5: Kuanfu Tea Shop",
+    shortTitle: "Kuanfu Tea Shop",
+    desc: "Take a break at Kuanfu Tea Shop, known for bubble teas and handcrafted drinks. Choose from milk teas, fruit infusions and signature blends in a relaxed setting.",
+    img: hero1.src,
+    link: "/north-tour-package-5",
+    places: ["Kuanfu Tea Shop"],
+  },
+  {
+    title: "North Tour 6: Odysseo Oceanarium",
+    shortTitle: "Odysseo Oceanarium",
+    desc: "Discover Odysseo Oceanarium in Port Louis and explore marine life through immersive exhibits and large aquariums. Learn about ocean habitats, marine species and the importance of conservation.",
+    img: hero1.src,
+    link: "/north-tour-package-6",
+    places: ["Odysseo Oceanarium"],
+  },
+  {
+    title: "North Tour 7: L’Aventure du Sucre",
+    shortTitle: "L’Aventure du Sucre",
+    desc: "Explore L’Aventure du Sucre, a museum sharing the story of Mauritius’ sugar industry and heritage. Discover historic machinery, interactive exhibits and the island’s cultural and trading history.",
+    img: hero1.src,
+    link: "/north-tour-package-7",
+    places: ["L’Aventure du Sucre"],
+  },
+  {
+    title: "North Tour 8: Château de Labourdonnais",
+    shortTitle: "Château de Labourdonnais",
+    desc: "Visit Château de Labourdonnais, a restored colonial estate surrounded by gardens and orchards. Discover a part of Mauritius’ history through its mansion and landscaped grounds.",
+    img: hero1.src,
+    link: "/north-tour-package-8",
+    places: ["Château de Labourdonnais"],
+  },
+  {
+    title: "North Tour 9: Blue Safari",
+    shortTitle: "Blue Safari",
+    desc: "Discover the underwater world with Blue Safari. This submarine-style marine experience offers views of Mauritius’ coral reefs, tropical fish and underwater scenery.",
+    img: hero1.src,
+    link: "/north-tour-package-9",
+    places: ["Blue Safari"],
+  },
+  {
+    title: "North Tour 10: Grand Baie La Croisette",
+    shortTitle: "Grand Baie La Croisette",
