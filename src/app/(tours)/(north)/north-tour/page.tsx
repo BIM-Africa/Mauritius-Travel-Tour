@@ -73,7 +73,7 @@ export default function HomePage() {
           <div className="grid gap-6 md:gap-4 md:grid-cols-2 xl:max-w-[1100px] max-w-[900px] mx-auto items-start mb-12">
             <div>
               <h2 className="text-[clamp(28px,3.2vw,52px)]  leading-[1.12] text-[#11c6c1] m-0">
-                <T>Discover Mauritius Your Way</T><br className="hidden md:block" /> with Adil’s Private Tours
+                <T>Discover Mauritius Your Way</T> with Adil’s Private Tours
               </h2>
 
               {/* aligned like first page: center on small, preserve your layout on larger */}
@@ -239,7 +239,7 @@ export default function HomePage() {
               icon: money,
               text: (
                 <>
-                  Price per car - <br />From EUR 70 to EUR 130<br />USD 76 to USD 140
+                  Price per car: <br />From EUR 70 / USD 76
                 </>
               ),
             },
@@ -247,7 +247,7 @@ export default function HomePage() {
               icon: group,
               text: (
                 <>
-                  Car capacity <br />1–4 persons per car
+                  Car capacity: <br />1 – 6 persons
                 </>
               ),
             },
