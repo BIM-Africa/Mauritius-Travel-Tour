@@ -64,7 +64,7 @@ export default function HomePage() {
       <h1 className="text-4xl md:text-5xl font-medium text-teal-300 mb-2">
         Dreamy Mauritius
       </h1>
-      <p className="text-4xl md:text-5xl  mb-8 text-teal-300">As from Rs 3000 per trip</p>
+      <p className="text-2xl md:text-4xl mb-8 text-teal-300">As from EUR 80 / USD 94 to EUR 150 / USD 176</p>
 
       {/* Intro */}
       <p className="text-white mb-12">

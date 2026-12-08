@@ -230,7 +230,7 @@ export default function HomePage() {
               icon: money,
               text: (
                 <>
-                  Pricing - <br />as from Rs 3000
+                  Pricing - <br />as from EUR 70 / USD 82
                 </>
               ),
             },

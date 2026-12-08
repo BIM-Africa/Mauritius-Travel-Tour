@@ -256,7 +256,7 @@ export default function HomePage() {
         {/* ✅ 3 boxes always in one line */}
         <div className="mt-4 flex justify-center items-center gap-4">
           {[
-            { icon: money, text: <>Pricing - <br />as from Rs 3000</> },
+            { icon: money, text: <>Pricing - <br />as from EUR 80 / USD 94</> },
             { icon: group, text: <>Travel Members <br />1–4 persons</> },
             { icon: timing, text: <> Approximate Timing - 8 hrs</> },
           ].map((item, i) => (

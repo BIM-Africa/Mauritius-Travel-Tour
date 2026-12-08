@@ -6,6 +6,7 @@ import Image from "next/image";
 import hero3 from "@/assets/hero3.png";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import { T } from "@/lib/i18n-global";
 
 export default function HomePage() {
   
