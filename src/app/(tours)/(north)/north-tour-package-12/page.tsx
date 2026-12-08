@@ -44,9 +44,12 @@ export default function HomePage() {
   aria-label="WhatsApp Us"
   rel="noopener noreferrer"
 >
-  <button className="bg-slate-600 text-white px-6 py-3 rounded-full hover:bg-slate-700 transition-all duration-300 shadow-md hover:shadow-lg flex items-center gap-2">
-    <span>Book Your Ride Now</span> &#8250;
-  </button>
+<button
+  className="text-white px-6 py-3 rounded-full hover:bg-slate-700 transition-all duration-300 shadow-md hover:shadow-lg flex items-center gap-2"
+  style={{ backgroundColor: "#11c6c1" }}
+>
+  <span>Check Availability on WhatsApp</span> &#8250;
+</button>
 </a>
           </div>
         </div>
@@ -64,7 +67,7 @@ export default function HomePage() {
       <h1 className="text-4xl md:text-5xl font-medium text-teal-300 mb-2">
         Dreamy Mauritius
       </h1>
-      <p className="text-4xl md:text-5xl  mb-8 text-teal-300">As from Rs 3000 per trip</p>
+      <p className="text-4xl md:text-5xl  mb-8 text-teal-300"><T>As from EUR 70 to EUR 130 / USD 76 to USD 140</T></p>
 
       {/* Intro */}
       <p className="text-white mb-12">
