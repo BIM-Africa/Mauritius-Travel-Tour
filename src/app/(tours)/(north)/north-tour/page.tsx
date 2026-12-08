@@ -58,8 +58,8 @@ export default function HomePage() {
   aria-label="WhatsApp Us"
   rel="noopener noreferrer"
 >
-  <button className="bg-slate-600 text-white px-6 py-3 rounded-full hover:bg-slate-700 transition-all duration-300 shadow-md hover:shadow-lg flex items-center gap-2">
-    <span>Book Your Mauritius Tour</span> &#8250;
+  <button className="text-white px-6 py-3 rounded-full hover:bg-slate-700 transition-all duration-300 shadow-md hover:shadow-lg flex items-center gap-2" style="background-color:#11c6c1;">
+    <span>Check Availability on WhatsApp</span> &#8250;
   </button>
 </a>
           </div>
