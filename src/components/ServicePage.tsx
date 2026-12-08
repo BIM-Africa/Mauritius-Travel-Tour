@@ -246,7 +246,7 @@ function AirportTransfer() {
               </T>
             </p>
             <p className="mt-4 inline-flex flex-wrap items-center gap-x-2 rounded-full bg-white/10 px-4 py-1.5 text-[14px] ring-1 ring-white/25">
-              <T>As from</T> <strong className="text-[#3fe0c5]">Rs 1,500 – Rs 2,500</strong> <T>for up to 4 persons</T>
+              <T>As from</T> <strong className="text-[#3fe0c5]">EUR 30 to EUR 50 / USD 40 to USD 60</strong> <T>for up to 4 persons</T>
             </p>
           </Reveal>
 
